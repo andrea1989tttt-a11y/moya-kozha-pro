@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru" data-theme="rose">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>МОЯ КОЖА PRO</title>
+<meta name="theme-color" content="#A94D70">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script>
+  if (window.isSecureContext && 'serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.protocol === 'http:')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .catch(error => console.warn('Не удалось подключить офлайн-режим.', error));
+    });
+  }
+</script>
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="shell masthead">
+  <a class="brand" href="#home">МОЯ КОЖА <span>PRO</span></a>
+  <label class="theme">Оформление
+    <select id="theme"><option value="rose">Розовый кварц</option><option value="champagne">Шампань</option></select>
+  </label>
+  <nav aria-label="Разделы">
+    <a href="#home">Главная</a><a href="#quiz">Анкета</a><a href="#result">Мой уход</a><a href="#ritual">Ритуал</a><a href="#diary">Дневник</a>
+  </nav>
+</header>
+<main class="shell" id="main" tabindex="-1">
+  <noscript>Включите JavaScript в браузере, чтобы пользоваться приложением.</noscript>
+  <p id="storage-warning" role="alert" hidden></p>
+  <section id="home" aria-labelledby="home-title">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Ежедневный уход за кожей</p>
+        <h1 id="home-title" tabindex="-1">Добро пожаловать<br>в «МОЯ КОЖА PRO»</h1>
+        <p>Подберите базовый уход под свои привычки, отмечайте утренние и вечерние шаги и записывайте ощущения.</p>
+        <a class="button primary" href="#quiz">Подобрать мой уход <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="plinth"></div><div class="bottle"><div class="bottle-label">МОЯ КОЖА<br>PRO</div></div><div class="jar"></div></div>
+    </div>
+    <div class="grid shortcuts">
+      <a class="card shortcut" href="#ritual"><span class="stamp" aria-hidden="true">☼</span><span><strong>Утро и вечер</strong><small>Открыть ритуал ухода</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="card shortcut" href="#diary"><span class="stamp" aria-hidden="true">▦</span><span><strong>Дневник на 30 дней</strong><small>Записать ощущения</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section id="quiz" hidden aria-labelledby="quiz-title">
+    <h1 id="quiz-title" tabindex="-1">Анкета</h1>
+    <div class="card narrow" id="quiz-content"></div>
+  </section>
+  <section id="result" hidden aria-labelledby="result-title">
+    <h1 id="result-title" tabindex="-1">Мой уход</h1>
+    <div class="card narrow" id="result-content"></div>
+  </section>
+  <section id="ritual" hidden aria-labelledby="ritual-title">
+    <h1 id="ritual-title" tabindex="-1">Ритуал ухода</h1>
+    <label class="date-field">Дата ухода <input id="ritual-date" type="date" required></label>
+    <button id="ritual-today" type="button">Сегодня</button>
+    <div class="grid" id="ritual-content"></div>
+  </section>
+  <section id="diary" hidden aria-labelledby="diary-title">
+    <h1 id="diary-title" tabindex="-1">Дневник на 30 дней</h1>
+    <div class="grid diary-grid">
+      <div class="card">
+        <p id="diary-range"></p>
+        <p id="diary-progress"></p>
+        <progress id="diary-meter" max="30" value="0" aria-label="Заполнено дней дневника"></progress>
+        <div class="calendar" id="calendar"></div>
+      </div>
+      <form class="card" id="diary-form">
+        <h2 id="entry-date" tabindex="-1"></h2>
+        <label for="feeling">Ощущения</label>
+        <select id="feeling" required>
+          <option value="">Выберите ощущение</option><option>Комфортно</option><option>Стянутость</option><option>Ощущение жирности</option><option>Переменчиво</option><option>Другое</option>
+        </select>
+        <label for="note">Короткая заметка <small>(до 300 знаков)</small></label>
+        <textarea id="note" rows="4" maxlength="300" placeholder="Например, как ощущался уход сегодня"></textarea>
+        <button class="primary" type="submit">Сохранить запись</button>
+      </form>
+    </div>
+  </section>
+  <p id="feedback" role="status"></p>
+</main>
+<footer class="shell">
+  <div class="data-copy">
+    <h2>Ваши данные</h2>
+    <p>Записи хранятся в этом браузере. Очистка данных браузера может их удалить.</p>
+    <p>Помощник для базового домашнего ухода. При вопросах о здоровье кожи обратитесь к дерматологу.</p>
+  </div>
+  <div class="actions"><button id="export" type="button">Экспорт данных JSON</button><button id="import" type="button">Импорт данных JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden><button id="delete" type="button">Удалить мои данные</button></div>
+  <p id="data-feedback" role="status"></p>
+</footer>
+</body>
+</html>
